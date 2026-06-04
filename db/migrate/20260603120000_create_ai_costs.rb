@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class CreateAiCosts < ActiveRecord::Migration[8.1]
+class CreateAiCosts < ActiveRecord::Migration[7.2]
   def change
     create_table :ai_costs do |t|
       t.references :project, null: false, foreign_key: true
