@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Migration version 7.2 (not 8.x) so it loads on the oldest supported Redmine (6.0 → Rails 7.2)
+# as well as newer ones (Redmine 6.1+/master → Rails 8.x, which still accepts 7.2).
 class CreateAiCosts < ActiveRecord::Migration[7.2]
   def change
     create_table :ai_costs do |t|
