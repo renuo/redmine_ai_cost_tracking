@@ -2,7 +2,7 @@ en:
   project_module_ai_cost_tracking: AI cost tracking
   label_ai_cost: AI cost
   label_ai_cost_plural: AI costs
-  label_ai_cost_total: Total AI cost
+  label_ai_cost_total: Total AI cost (USD)
   label_ai_cost_new: Book AI cost
   label_ai_cost_details: AI cost details
   field_amount: Amount

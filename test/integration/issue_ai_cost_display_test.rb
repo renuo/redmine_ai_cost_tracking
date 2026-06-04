@@ -24,7 +24,7 @@ class IssueAiCostDisplayTest < Redmine::IntegrationTest
 
     assert_response :success
     assert_select "div.attribute.ai-cost" do
-      assert_select ".label", text: /#{I18n.t(:label_ai_cost_total)}/i
+      assert_select ".label", text: /#{Regexp.escape(I18n.t(:label_ai_cost_total))}/i
       assert_select "a", text: "12.50", href: issue_ai_costs_path(@issue)
     end
   end

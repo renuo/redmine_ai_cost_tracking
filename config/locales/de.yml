@@ -2,7 +2,7 @@ de:
   project_module_ai_cost_tracking: KI-Kostenerfassung
   label_ai_cost: KI-Kosten
   label_ai_cost_plural: KI-Kosten
-  label_ai_cost_total: KI-Kosten total
+  label_ai_cost_total: KI-Kosten total (USD)
   label_ai_cost_new: KI-Kosten erfassen
   label_ai_cost_details: KI-Kosten Details
   field_amount: Betrag
