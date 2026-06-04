@@ -51,39 +51,39 @@ class AiCostsControllerTest < Redmine::ControllerTest
     get :index, params: { project_id: @project.id }
 
     assert_response :success
-    assert_select "p.query-totals", text: /CHF 12\.50/
+    assert_select "p.query-totals", text: /12\.50/
     assert_select "div.tabs a", text: I18n.t(:label_report)
   end
 
-  def test_index_groups_with_currency_subtotals
+  def test_index_groups_with_subtotals
     FactoryBot.create(:ai_cost, issue: @issue, amount_cents: 1250, user: User.find(2), author: User.find(2))
 
     get :index, params: { project_id: @project.id, group_by: "user" }
 
     assert_response :success
-    assert_select "tr.group span.totals", text: /CHF 12\.50/
+    assert_select "tr.group span.totals", text: /12\.50/
   end
 
-  def test_index_csv_export_renders_currency
+  def test_index_csv_export_renders_amount
     FactoryBot.create(:ai_cost, issue: @issue, amount_cents: 1250)
 
     get :index, params: { project_id: @project.id, format: "csv" }
 
     assert_response :success
     assert_includes response.media_type, "text/csv"
-    assert_include "CHF 12.50", response.body
+    assert_include "12.50", response.body
   end
 
   # --- report --------------------------------------------------------------
 
-  def test_report_renders_pivot_in_currency
+  def test_report_renders_pivot_amount
     FactoryBot.create(:ai_cost, issue: @issue, amount_cents: 1250)
 
     get :report, params: { project_id: @project.id, criteria: ["issue"], columns: "month" }
 
     assert_response :success
     assert_select "table#ai-cost-report"
-    assert_include "CHF 12.50", response.body
+    assert_include "12.50", response.body
   end
 
   def test_report_csv_export
@@ -93,7 +93,7 @@ class AiCostsControllerTest < Redmine::ControllerTest
 
     assert_response :success
     assert_includes response.media_type, "text/csv"
-    assert_include "CHF 12.50", response.body
+    assert_include "12.50", response.body
   end
 
   # --- new / create --------------------------------------------------------

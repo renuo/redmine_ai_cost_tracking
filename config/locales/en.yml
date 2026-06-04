@@ -13,7 +13,3 @@ en:
   permission_edit_ai_costs: Edit AI costs
   permission_edit_own_ai_costs: Edit own AI costs
   notice_ai_cost_successful_create: AI cost was successfully booked.
-  setting_currency: Currency
-  ai_cost_tracking:
-    settings:
-      currency_hint: "Currency label shown next to amounts (e.g. CHF, EUR, USD)."

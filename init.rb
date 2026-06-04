@@ -15,11 +15,6 @@ Redmine::Plugin.register :redmine_ai_cost_tracking do
 
   requires_redmine version_or_higher: "6.0.0"
 
-  settings(
-    default: { "currency" => "CHF" },
-    partial: "settings/ai_cost_tracking_settings"
-  )
-
   # AI cost tracking is its own project module, enabled per project independently, with its own
   # permission section (separate from Time tracking).
   project_module :ai_cost_tracking do

@@ -1,0 +1,7 @@
+source "https://rubygems.org"
+
+# Test/development dependencies for running this plugin's test suite inside a Redmine checkout.
+# Redmine loads plugins/*/PluginGemfile into its own bundle.
+group :test, :development do
+  gem "factory_bot_rails", "~> 6.4"
+end

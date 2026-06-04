@@ -95,7 +95,7 @@ class AiCostQuery < Query
     base_scope.order(order_option).joins(joins_for_order_statement(order_option.join(",")))
   end
 
-  # Total booked amount in cents (the patched QueriesHelper renders it as currency).
+  # Total booked amount in cents (the patched QueriesHelper renders it as a formatted amount).
   def total_for_amount(scope)
     map_total(scope.sum(:amount_cents)) { |t| t.to_i }
   end

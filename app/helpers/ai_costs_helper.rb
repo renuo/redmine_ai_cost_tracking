@@ -1,10 +1,9 @@
 # frozen_string_literal: true
 
 module AiCostsHelper
-  # Formats an integer amount in cents as a currency string, e.g. 1250 => "CHF 12.50".
+  # Formats an integer amount in cents as a plain amount string, e.g. 1250 => "12.50".
   def format_ai_cost(cents)
-    currency = Setting.plugin_redmine_ai_cost_tracking["currency"].presence || "CHF"
-    "#{currency} #{format('%.2f', (cents.to_i / 100.0))}"
+    format("%.2f", (cents.to_i / 100.0))
   end
 
   # --- Report helpers (mirroring TimelogHelper's select_hours/sum_hours) -------------------

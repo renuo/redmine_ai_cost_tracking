@@ -1,0 +1,81 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Redmine ${{ matrix.redmine }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # "6.0-stable" = the stable v6 line, "master" = head/devel (early warning of core changes).
+        redmine: ["6.0-stable", "master"]
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Clone Redmine (${{ matrix.redmine }})
+        run: git clone --depth 1 -b ${{ matrix.redmine }} https://github.com/redmine/redmine.git redmine
+
+      - name: Checkout plugin into Redmine
+        uses: actions/checkout@v4
+        with:
+          path: redmine/plugins/redmine_ai_cost_tracking
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Configure Redmine
+        working-directory: redmine
+        run: |
+          cat > config/database.yml <<'YAML'
+          test:
+            adapter: postgresql
+            database: redmine_test
+            host: 127.0.0.1
+            username: postgres
+            password: postgres
+            encoding: utf8
+          YAML
+          cp config/configuration.yml.example config/configuration.yml
+
+      - name: Install gems
+        working-directory: redmine
+        run: bundle install --jobs 4 --retry 3
+
+      - name: Generate secret token
+        working-directory: redmine
+        run: bundle exec rake generate_secret_token
+
+      - name: Prepare database
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+        run: |
+          bundle exec rake db:create
+          bundle exec rake db:migrate
+          bundle exec rake redmine:plugins:migrate
+
+      - name: Run plugin tests
+        working-directory: redmine
+        env:
+          RAILS_ENV: test
+        run: bundle exec rake redmine:plugins:test NAME=redmine_ai_cost_tracking

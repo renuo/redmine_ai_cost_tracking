@@ -2,7 +2,7 @@
 
 module RedmineAiCostTracking
   module Patches
-    # Renders the AI cost amount column as a currency everywhere the generic query grid touches it
+    # Renders the AI cost amount column as a formatted amount everywhere the generic query grid touches it
     # (cells, overall totals, per-group subtotals, CSV) — analogous to how core special-cases :hours.
     #
     # Uses alias_method_chain (rather than prepend) so it composes cleanly with other plugins that
