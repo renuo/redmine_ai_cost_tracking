@@ -1,6 +1,4 @@
-# CLAUDE.md — maintainer & upgrade guide
-
-This plugin is a deliberate **clone of Redmine's built-in time tracking (time entries / timelog)**,
+This plugin is a **clone of Redmine's built-in time tracking (time entries / timelog)**,
 re-skinned for "AI costs" booked by AI-agent users.
 
 > **The golden rule:** every file here should stay as structurally close as possible to its
@@ -64,26 +62,15 @@ Apply these consistently when porting a core change:
 
 These are deliberate; don't "fix" them to match core during an upgrade:
 
-1. **No `activity`.** Time entries have a `TimeEntryActivity`; AI costs don't. Drop activity columns,
-   filters, the report `activity` criterion, and the activity `<select>` in the form.
+1. **No `activity`.** Time entries have a `TimeEntryActivity`; AI costs don't. 
 2. **No estimations / "total spent time" toggles** in the Report — those are hours-only concepts.
 3. **The agent is a user.** `user_id` = the agent the cost belongs to, `author_id` = who recorded it
-   (the agent's own user when booked via the API). There is no free-text "agent" field.
+   (the agent's own user when booked via the API).
 4. **Amount rendering.** Core special-cases `:hours` in `QueriesHelper`. We mirror that for the
    amount column via `AiCostAmountColumn` + `QueriesHelperPatch` (using `alias_method_chain`, **not**
    `prepend`, so it composes with other plugins that chain the same methods e.g. redmine_contacts).
 5. **Simplified visibility.** Core has per-role `time_entries_visibility` (all/own). We gate purely on
    the `:view_ai_costs` permission. If you ever need the own/all split, copy it from `TimeEntry`.
-
-## Gotchas learned the hard way
-
-- **Zeitwerk:** one constant per file. `AiCostAmountColumn` lives in its own file because the patched
-  `column_value` runs on pages (e.g. an issue with a subtasks table) that never load `AiCostQuery`.
-- **Period columns** (`tyear/tmonth/tweek`) are set in `AiCost#spent_on=`. They must be populated or
-  the Report's period cells render blank. The create migration includes them; new records fill them
-  automatically.
-- **Helper availability:** the issue-page hook renders in `IssuesController`'s context, so the
-  `IssuesHelper` patch `include`s `AiCostsHelper` to make `format_ai_cost` available there.
 
 ## Running the tests
 
@@ -95,9 +82,7 @@ RAILS_ENV=test bundle exec rake redmine:plugins:migrate
 RAILS_ENV=test bundle exec rake redmine:plugins:test NAME=redmine_ai_cost_tracking
 ```
 
-CI (`.github/workflows/test.yml`) runs the suite against a matrix of Redmine versions
-(`6.0-stable` and `master`/head). Keep it green on both; a failure on `master` is an early warning
-that core changed something we mirror.
+CI (`.github/workflows/test.yml`) runs the suite against a matrix of Redmine versions.
 
 ## Upgrade checklist (new Redmine version)
 
