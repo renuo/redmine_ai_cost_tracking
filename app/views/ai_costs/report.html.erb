@@ -1,0 +1,85 @@
+<div class="contextual">
+  <% if @project && User.current.allowed_to?(:log_ai_costs, @project, global: true) %>
+    <%= link_to l(:label_ai_cost_new), new_project_ai_cost_path(@project), class: "icon icon-add" %>
+  <% end %>
+</div>
+
+<h2><%= @query.new_record? ? l(:label_ai_cost_plural) : @query.name %></h2>
+
+<%= form_tag((@project ? report_project_ai_costs_path(@project) : report_ai_costs_path),
+             method: :get, id: "query_form", class: "hide-when-print") do %>
+  <% @report.criteria.each do |criterion| %>
+    <%= hidden_field_tag "criteria[]", criterion, id: nil %>
+  <% end %>
+  <%= render partial: "date_range" %>
+
+  <p class="report-attributes">
+    <label for="columns"><%= l(:label_details) %></label>:
+    <%= select_tag "columns",
+                   options_for_select([[l(:label_year), "year"], [l(:label_month), "month"],
+                                       [l(:label_week), "week"], [l(:label_day_plural).titleize, "day"]], @report.columns),
+                   onchange: "this.form.submit();" %>
+
+    <label for="criterias"><%= l(:button_add) %></label>:
+    <%= select_tag("criteria[]",
+                   options_for_select([[]] + (@report.available_criteria.keys - @report.criteria).collect { |k| [l_or_humanize(@report.available_criteria[k][:label]), k] }),
+                   onchange: "this.form.submit();", style: "width: 200px",
+                   disabled: (@report.criteria.length >= 3), id: "criterias") %>
+
+    <%= link_to l(:button_clear), { params: request.query_parameters.merge(criteria: nil) },
+                class: "icon icon-reload clear-button" %>
+  </p>
+  <%= hidden_field_tag "encoding", l(:general_csv_encoding) unless l(:general_csv_encoding).casecmp("UTF-8").zero? %>
+<% end %>
+
+<% if @query.valid? %>
+  <% unless @report.criteria.empty? %>
+    <% if @report.amounts.blank? %>
+      <p class="nodata"><%= l(:label_no_data) %></p>
+    <% else %>
+      <div class="autoscroll">
+        <table class="list" id="ai-cost-report">
+          <thead>
+            <tr>
+              <% @report.criteria.each do |criteria| %>
+                <th><%= l_or_humanize(@report.available_criteria[criteria][:label]) %></th>
+              <% end %>
+              <% columns_width = (40 / (@report.periods.length + 1)).to_i %>
+              <% @report.periods.each do |period| %>
+                <th class="period" style="width:<%= columns_width %>%;"><%= period %></th>
+              <% end %>
+              <th class="total" style="width:<%= columns_width %>%;"><%= l(:label_total) %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <%= render partial: "report_criteria", locals: { criterias: @report.criteria, amounts: @report.amounts, level: 0 } %>
+            <tr class="total">
+              <td><%= l(:label_total) %></td>
+              <%= ("<td></td>" * (@report.criteria.size - 1)).html_safe %>
+              <% total = 0 %>
+              <% @report.periods.each do |period| %>
+                <% sum = sum_ai_cost_cents(select_ai_cost_rows(@report.amounts, @report.columns, period.to_s)); total += sum %>
+                <td class="hours"><%= format_ai_cost(sum) if sum.positive? %></td>
+              <% end %>
+              <td class="hours"><%= format_ai_cost(total) if total.positive? %></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <% other_formats_links do |f| %>
+        <%= f.link_to_with_query_parameters "CSV" %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% content_for :sidebar do %>
+  <%= render partial: "sidebar" %>
+<% end %>
+
+<% html_title(@query.new_record? ? l(:label_ai_cost_plural) : @query.name, l(:label_report)) %>
+
+<% content_for :header_tags do %>
+  <%= stylesheet_link_tag "report_attributes" %>
+<% end %>

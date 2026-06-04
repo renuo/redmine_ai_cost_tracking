@@ -1,0 +1,5 @@
+table.list.ai-costs td.amount,
+table.list.ai-costs th.amount {
+  text-align: right;
+  white-space: nowrap;
+}

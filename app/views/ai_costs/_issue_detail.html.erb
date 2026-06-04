@@ -1,0 +1,11 @@
+<% if User.current.allowed_to?(:view_ai_costs, issue.project) && issue.total_ai_cost_cents > 0 %>
+  <div class="splitcontent">
+    <div class="splitcontentleft"></div>
+    <div class="splitcontentright">
+      <div class="attribute ai-cost">
+        <div class="label"><%= l(:label_ai_cost_total) %>:</div>
+        <div class="value"><%= issue_ai_cost_details(issue) %></div>
+      </div>
+    </div>
+  </div>
+<% end %>
