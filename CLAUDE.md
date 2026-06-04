@@ -57,7 +57,8 @@ Apply these consistently when porting a core change:
 - `time_tracking` project module → **`ai_cost_tracking`** (its own module).
 - Permissions `view/log/edit/edit_own_time_entries` → `view/log/edit/edit_own_ai_costs`.
 - `spent_on`, `tyear`, `tmonth`, `tweek` are **kept verbatim** (the report relies on them).
-- Currency formatting goes through `AiCostsHelper#format_ai_cost(cents)`.
+- Amounts are rendered as a plain decimal via `AiCostsHelper#format_ai_cost(cents)` (no currency
+  symbol/setting — keep it that way unless the product asks for one).
 
 ## Intentional divergences from core (keep these)
 
@@ -68,7 +69,7 @@ These are deliberate; don't "fix" them to match core during an upgrade:
 2. **No estimations / "total spent time" toggles** in the Report — those are hours-only concepts.
 3. **The agent is a user.** `user_id` = the agent the cost belongs to, `author_id` = who recorded it
    (the agent's own user when booked via the API). There is no free-text "agent" field.
-4. **Currency rendering.** Core special-cases `:hours` in `QueriesHelper`. We mirror that for the
+4. **Amount rendering.** Core special-cases `:hours` in `QueriesHelper`. We mirror that for the
    amount column via `AiCostAmountColumn` + `QueriesHelperPatch` (using `alias_method_chain`, **not**
    `prepend`, so it composes with other plugins that chain the same methods e.g. redmine_contacts).
 5. **Simplified visibility.** Core has per-role `time_entries_visibility` (all/own). We gate purely on

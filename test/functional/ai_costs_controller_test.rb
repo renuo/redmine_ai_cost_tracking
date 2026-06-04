@@ -26,7 +26,7 @@ class AiCostsControllerTest < Redmine::ControllerTest
     assert_response :success
     assert_select "table.list.ai-costs"
     assert_include "Indexed cost", response.body
-    assert_include "CHF 12.50", response.body
+    assert_include "12.50", response.body
   end
 
   def test_index_by_project_lists_all_costs

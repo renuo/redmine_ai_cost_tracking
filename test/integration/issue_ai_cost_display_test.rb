@@ -25,7 +25,7 @@ class IssueAiCostDisplayTest < Redmine::IntegrationTest
     assert_response :success
     assert_select "div.attribute.ai-cost" do
       assert_select ".label", text: /#{I18n.t(:label_ai_cost_total)}/i
-      assert_select "a", text: "CHF 12.50", href: issue_ai_costs_path(@issue)
+      assert_select "a", text: "12.50", href: issue_ai_costs_path(@issue)
     end
   end
 
@@ -39,7 +39,7 @@ class IssueAiCostDisplayTest < Redmine::IntegrationTest
 
     assert_response :success
     # own amount, then the descendants total as a link
-    assert_select "div.attribute.ai-cost .value", text: /CHF 10\.00.*CHF 12\.50/
+    assert_select "div.attribute.ai-cost .value", text: /10\.00.*12\.50/
   end
 
   def test_issue_page_hides_ai_cost_when_none_booked
