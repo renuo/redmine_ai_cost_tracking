@@ -1,0 +1,15 @@
+de:
+  project_module_ai_cost_tracking: KI-Kostenerfassung
+  label_ai_cost: KI-Kosten
+  label_ai_cost_plural: KI-Kosten
+  label_ai_cost_total: KI-Kosten total (USD)
+  label_ai_cost_new: KI-Kosten erfassen
+  label_ai_cost_details: KI-Kosten Details
+  field_amount: Betrag
+  field_spent_on: Datum
+  button_book_ai_cost: KI-Kosten erfassen
+  permission_view_ai_costs: KI-Kosten ansehen
+  permission_log_ai_costs: KI-Kosten erfassen
+  permission_edit_ai_costs: KI-Kosten bearbeiten
+  permission_edit_own_ai_costs: Eigene KI-Kosten bearbeiten
+  notice_ai_cost_successful_create: KI-Kosten wurden erfolgreich erfasst.

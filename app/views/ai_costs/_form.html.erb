@@ -1,0 +1,19 @@
+<%= error_messages_for "ai_cost" %>
+<%= back_url_hidden_field_tag %>
+
+<div class="box tabular">
+  <% if @ai_cost.new_record? && @issue %>
+    <%= hidden_field_tag "issue_id", @issue.id %>
+  <% elsif @ai_cost.new_record? && @project %>
+    <%= hidden_field_tag "project_id", @project.id %>
+  <% end %>
+
+  <p>
+    <%= f.text_field :issue_id, size: 6 %>
+    <span id="ai_cost_issue"><%= link_to_issue(@ai_cost.issue) if @ai_cost.issue.try(:visible?) %></span>
+  </p>
+  <p><%= f.select :user_id, User.active.sorted.collect { |u| [u.name, u.id] }, required: true %></p>
+  <p><%= f.date_field :spent_on, size: 10, required: true %></p>
+  <p><%= f.text_field :amount, size: 10, required: true %></p>
+  <p><%= f.text_field :comments, size: 100, maxlength: 1024 %></p>
+</div>

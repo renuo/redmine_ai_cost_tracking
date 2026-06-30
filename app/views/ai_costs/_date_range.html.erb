@@ -1,0 +1,13 @@
+<%= render partial: "queries/query_form" %>
+
+<div class="tabs hide-when-print">
+  <% query_params = request.query_parameters %>
+  <ul>
+    <li><%= link_to l(:label_details),
+                    (@project ? project_ai_costs_path(@project, params: query_params) : ai_costs_path(params: query_params)),
+                    class: (action_name == "index" ? "selected" : nil) %></li>
+    <li><%= link_to l(:label_report),
+                    (@project ? report_project_ai_costs_path(@project, params: query_params) : report_ai_costs_path(params: query_params)),
+                    class: (action_name == "report" ? "selected" : nil) %></li>
+  </ul>
+</div>

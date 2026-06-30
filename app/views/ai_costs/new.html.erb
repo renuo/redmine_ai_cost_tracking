@@ -1,0 +1,7 @@
+<h2><%= l(:label_ai_cost_new) %></h2>
+
+<% url = @issue ? issue_ai_costs_path(@issue) : project_ai_costs_path(@project) %>
+<%= labelled_form_for @ai_cost, as: :ai_cost, url: url, html: { method: :post } do |f| %>
+  <%= render partial: "form", locals: { f: f } %>
+  <%= submit_tag l(:button_create) %>
+<% end %>

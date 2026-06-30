@@ -1,0 +1,33 @@
+<div class="contextual">
+  <% if @project && User.current.allowed_to?(:log_ai_costs, @project, global: true) %>
+    <%= link_to l(:label_ai_cost_new),
+                (@query.filtered_issue_id ? new_issue_ai_cost_path(@query.filtered_issue_id) : new_project_ai_cost_path(@project)),
+                class: "icon icon-add" %>
+  <% end %>
+</div>
+
+<h2><%= @query.new_record? ? l(:label_ai_cost_plural) : @query.name %></h2>
+
+<%= form_tag(@project ? project_ai_costs_path(@project) : ai_costs_path, method: :get, id: "query_form") do %>
+  <%= render partial: "date_range" %>
+<% end %>
+
+<% if @query.valid? %>
+  <% if @ai_costs.empty? %>
+    <p class="nodata"><%= l(:label_no_data) %></p>
+  <% else %>
+    <%= render_query_totals(@query) %>
+    <%= render partial: "list", locals: { ai_costs: @ai_costs } %>
+    <span class="pagination"><%= pagination_links_full @entry_pages, @entry_count %></span>
+
+    <% other_formats_links do |f| %>
+      <%= f.link_to_with_query_parameters "CSV" %>
+    <% end %>
+  <% end %>
+<% end %>
+
+<% content_for :sidebar do %>
+  <%= render partial: "sidebar" %>
+<% end %>
+
+<% html_title(@query.new_record? ? l(:label_ai_cost_plural) : @query.name, l(:label_details)) %>

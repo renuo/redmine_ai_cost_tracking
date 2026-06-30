@@ -1,0 +1,6 @@
+<h2><%= l(:label_ai_cost) %></h2>
+
+<%= labelled_form_for @ai_cost, as: :ai_cost, url: ai_cost_path(@ai_cost), html: { method: :put } do |f| %>
+  <%= render partial: "form", locals: { f: f } %>
+  <%= submit_tag l(:button_save) %>
+<% end %>

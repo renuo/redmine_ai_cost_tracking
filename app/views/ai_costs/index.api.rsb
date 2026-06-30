@@ -1,0 +1,15 @@
+api.array :ai_costs, api_meta(total_count: @entry_count, offset: @offset, limit: @limit) do
+  @ai_costs.each do |ai_cost|
+    api.ai_cost do
+      api.id ai_cost.id
+      api.project(id: ai_cost.project_id, name: ai_cost.project.name) unless ai_cost.project.nil?
+      api.issue(id: ai_cost.issue_id) unless ai_cost.issue.nil?
+      api.user(id: ai_cost.user_id, name: ai_cost.user.name) unless ai_cost.user.nil?
+      api.amount_cents ai_cost.amount_cents
+      api.comments ai_cost.comments
+      api.spent_on ai_cost.spent_on
+      api.created_on ai_cost.created_at
+      api.updated_on ai_cost.updated_at
+    end
+  end
+end
