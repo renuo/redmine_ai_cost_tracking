@@ -25,9 +25,6 @@ Granted per role inside the *AI cost tracking* module:
 | `edit_ai_costs`     | Edit/delete any AI cost               |
 | `edit_own_ai_costs` | Edit/delete own AI costs              |
 
-## Settings
-
-A single setting, **Currency** (default `CHF`), controls the label shown next to amounts.
 
 ## REST API
 
@@ -53,6 +50,10 @@ bundle exec rake redmine:plugins:migrate RAILS_ENV=production
 ```
 
 Restart Redmine afterwards.
+
+## Upgrade
+
+The steps to upgrade this gem to new versions of Redmine is specified in the CLAUDE.md file. 
 
 ## License
 
