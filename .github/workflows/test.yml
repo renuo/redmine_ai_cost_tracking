@@ -56,7 +56,7 @@ jobs:
 
       - name: Install gems
         working-directory: redmine
-        run: bundle install --jobs 4 --retry 3
+        run: bundle install --retry 3
 
       - name: Generate secret token
         working-directory: redmine
